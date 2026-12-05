@@ -13,6 +13,7 @@ from flask import g
 from flask import jsonify
 import logging
 import my_calc
+import os
 # /auto へのリクエストログだけを除外するフィルター作成
 class NoAutoLogFilter(logging.Filter):
     def filter(self, record):
@@ -21,7 +22,7 @@ class NoAutoLogFilter(logging.Filter):
 
 # Flaskのログ出力（werkzeug）にフィルターを適用
 logging.getLogger('werkzeug').addFilter(NoAutoLogFilter())
-url = "https://square-silence-02c6.haruta9583.workers.dev/"
+url = os.environ.get("URL")
 
 app = Flask(__name__)
 def calc(data):
