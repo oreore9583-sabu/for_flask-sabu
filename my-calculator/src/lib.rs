@@ -126,7 +126,7 @@ fn caco(mut result: Vec<String>) -> Vec<String> {
 }
 
 fn calculator(mut result: Vec<String>) -> Vec<String> {
-  println!("{:?}", result);
+
   let index = result.iter().rposition(|x| x == "**");
   match index {
       //この上で複数の演算子を読み込むかどうか
